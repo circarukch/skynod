@@ -13,6 +13,7 @@ const FEATURES: { title: string; body: string; href?: string }[] = [
   {
     title: "Daily horoscope",
     body: "Short daily and weekly readings for all 12 Rashis, based on today\u2019s planetary positions.",
+    href: "/horoscope",
   },
   {
     title: "Marriage matching",
