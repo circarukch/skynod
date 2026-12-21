@@ -1,6 +1,7 @@
+import Link from "next/link";
 import BirthForm from "@/components/BirthForm";
 
-const FEATURES = [
+const FEATURES: { title: string; body: string; href?: string }[] = [
   {
     title: "Kundali (birth chart)",
     body: "Your Vedic birth chart in South or North Indian style, with Lagna, Rashi and Nakshatra.",
@@ -19,7 +20,8 @@ const FEATURES = [
   },
   {
     title: "Panchangam",
-    body: "Tithi, Vara, Nakshatra, Yoga and Karana for any day and place.",
+    body: "Tithi, Vara, Nakshatra, Yoga and Karana for any day and place, with Rahu Kalam and Yamagandam.",
+    href: "/panchangam",
   },
   {
     title: "Detailed reports",
@@ -55,6 +57,11 @@ export default function Home() {
               <div key={f.title} className="card">
                 <h3 className="mb-1.5 font-semibold">{f.title}</h3>
                 <p className="text-sm text-muted">{f.body}</p>
+                {f.href && (
+                  <Link href={f.href} className="mt-3 inline-block text-sm font-medium text-accent underline">
+                    Open {f.title}
+                  </Link>
+                )}
               </div>
             ))}
           </div>

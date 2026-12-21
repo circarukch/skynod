@@ -9,8 +9,8 @@ export default function SiteHeader() {
           SkyNod
         </Link>
         <nav className="flex items-center gap-4 text-sm">
-          <Link href="/#features" className="text-muted hover:text-foreground">
-            Features
+          <Link href="/panchangam" className="text-muted hover:text-foreground">
+            Panchangam
           </Link>
           <Link href="/#kundali" className="btn-primary min-h-9 px-3 py-1.5 text-sm">
             Get Kundali
