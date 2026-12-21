@@ -22,11 +22,11 @@ export function tzOffsetMinutes(utcMillis: number, timeZone: string): number {
   return Math.round((asUtc - Math.floor(utcMillis / 1000) * 1000) / 60000);
 }
 
-/** Converts a wall-clock date ("YYYY-MM-DD") and time ("HH:MM") in a time zone to a UTC Date. */
+/** Converts a wall-clock date ("YYYY-MM-DD") and time ("HH:MM" or "HH:MM:SS") in a time zone to a UTC Date. */
 export function zonedTimeToUtc(date: string, time: string, timeZone: string): Date {
   const [y, mo, d] = date.split("-").map(Number);
-  const [h, mi] = time.split(":").map(Number);
-  const naive = Date.UTC(y, mo - 1, d, h, mi);
+  const [h, mi, sec = 0] = time.split(":").map(Number);
+  const naive = Date.UTC(y, mo - 1, d, h, mi, sec);
   // Two passes settle the offset, including around DST changes.
   let utc = naive - tzOffsetMinutes(naive, timeZone) * 60000;
   utc = naive - tzOffsetMinutes(utc, timeZone) * 60000;

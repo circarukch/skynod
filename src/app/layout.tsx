@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "SkyNod · Free Kundali, Horoscope & Vedic Astrology",
+    default: "SkyNod · Kundali, Horoscope & Vedic Astrology",
     template: "%s · SkyNod",
   },
   description:
-    "Get your free Vedic birth chart (Kundali) from your date, time and place of birth. Horoscopes, dasha periods, marriage matching and detailed reports.",
+    "Get your precise Vedic birth chart (Kundali) from your date, time and place of birth. Horoscopes, dasha periods, marriage matching and detailed reports.",
 };
 
 export const viewport: Viewport = {

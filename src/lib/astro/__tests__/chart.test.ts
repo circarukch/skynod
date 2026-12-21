@@ -100,3 +100,7 @@ it("formats degrees", () => {
   expect(formatDegrees(16.5)).toBe("16°30′00″");
   expect(formatDegrees(29.99999)).toBe("29°59′59″");
 });
+
+it("keeps seconds when converting birth time to UTC", () => {
+  expect(zonedTimeToUtc("1984-06-23", "12:55:30", "Asia/Kolkata").toISOString()).toBe("1984-06-23T07:25:30.000Z");
+});

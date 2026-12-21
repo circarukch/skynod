@@ -12,7 +12,7 @@ export interface BirthDetails {
   name: string;
   /** YYYY-MM-DD */
   date: string;
-  /** HH:MM (24 hour). Empty when the birth time is unknown. */
+  /** HH:MM:SS (24 hour; HH:MM also accepted). Empty when the birth time is unknown. */
   time: string;
   timeUnknown: boolean;
   place: Place;
@@ -24,7 +24,7 @@ export type BirthDetailsErrors = Partial<
 >;
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/;
 export const MIN_YEAR = 1900;
 
 export function validateBirthDetails(
