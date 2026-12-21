@@ -147,10 +147,11 @@ export function computeKundali(d: BirthDetails): Kundali {
 
 export const signLord = (sign: number) => SIGN_LORDS[sign];
 
-export function formatDegrees(deg: number): string {
+export function formatDegrees(deg: number, ascii = false): string {
   const totalSeconds = Math.floor(deg * 3600 + 1e-6);
   const d = Math.floor(totalSeconds / 3600);
   const m = Math.floor((totalSeconds % 3600) / 60);
   const s = totalSeconds % 60;
-  return `${d}°${String(m).padStart(2, "0")}′${String(s).padStart(2, "0")}″`;
+  const [mi, se] = ascii ? ["'", '"'] : ["′", "″"];
+  return `${d}°${String(m).padStart(2, "0")}${mi}${String(s).padStart(2, "0")}${se}`;
 }
