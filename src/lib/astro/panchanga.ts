@@ -54,10 +54,10 @@ export function karanaName(index: number): string {
 
 // ---- Angles that define the five limbs -------------------------------------------------
 
-const sidereal = (id: "Sun" | "Moon", d: Date) => norm360(tropicalLongitude(id, d) - lahiriAyanamsa(MakeTime(d)));
-const tithiAngle = (d: Date) => norm360(tropicalLongitude("Moon", d) - tropicalLongitude("Sun", d));
-const nakshatraAngle = (d: Date) => sidereal("Moon", d);
-const yogaAngle = (d: Date) => norm360(sidereal("Sun", d) + sidereal("Moon", d));
+export const sidereal = (id: "Sun" | "Moon", d: Date) => norm360(tropicalLongitude(id, d) - lahiriAyanamsa(MakeTime(d)));
+export const tithiAngle = (d: Date) => norm360(tropicalLongitude("Moon", d) - tropicalLongitude("Sun", d));
+export const nakshatraAngle = (d: Date) => sidereal("Moon", d);
+export const yogaAngle = (d: Date) => norm360(sidereal("Sun", d) + sidereal("Moon", d));
 
 /**
  * Finds when a steadily increasing angle (mod 360) next reaches `target`, searching forward from `start`.
