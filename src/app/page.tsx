@@ -2,7 +2,7 @@ import BirthForm from "@/components/BirthForm";
 
 const FEATURES = [
   {
-    title: "Free Kundali",
+    title: "Kundali (birth chart)",
     body: "Your Vedic birth chart in South or North Indian style, with Lagna, Rashi and Nakshatra.",
   },
   {
@@ -36,20 +36,11 @@ export default function Home() {
       >
         <div className="space-y-5 lg:pt-6">
           <p className="text-sm font-semibold uppercase tracking-widest text-accent">
-            Vedic astrology · Jyotisham
+            Vedic astrology
           </p>
           <h1 className="text-3xl font-bold leading-tight tracking-tight text-brand sm:text-5xl">
-            Your free Kundali, in seconds.
+            Your Kundali, in seconds.
           </h1>
-          <p className="max-w-prose text-lg text-muted">
-            Enter your date, time and place of birth. SkyNod calculates your birth chart using
-            classical Vedic methods and explains what it means for you.
-          </p>
-          <ul className="space-y-2 text-sm text-muted">
-            <li>✓ Accurate sidereal positions (Lahiri ayanamsa)</li>
-            <li>✓ South and North Indian chart styles</li>
-            <li>✓ Works on any phone, tablet or computer</li>
-          </ul>
         </div>
         <BirthForm />
       </section>

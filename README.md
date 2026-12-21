@@ -28,6 +28,12 @@ npm run build
 - `src/components/BirthForm.tsx`, `PlaceSearch.tsx`: form and city search
 - `src/lib/birth-details.ts`: types, validation, URL encoding
 - `src/lib/geocode.ts`: city lookup (latitude, longitude, time zone) via Open-Meteo
+- `src/lib/astro/`: Vedic engine (runs in the browser)
+  - `ephemeris.ts`: planet positions via [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT), Lahiri ayanamsa, mean Rahu/Ketu, ascendant
+  - `chart.ts`: Kundali (signs, whole-sign houses, nakshatra/pada, retrograde) and Vimshottari dasha
+  - `time.ts`: local birth time to UTC using the IANA time zone database
+  - `__tests__/swisseph-reference.json`: reference positions from Swiss Ephemeris, used only in tests (accuracy within 1 arcminute)
+- `src/components/kundali/`: South and North Indian chart drawings (SVG) and dasha timeline
 
 ## Roadmap
 

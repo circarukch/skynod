@@ -65,3 +65,14 @@ describe("search params round trip", () => {
     expect(fromSearchParams(sp)).toBeNull();
   });
 });
+
+describe("birth time with seconds", () => {
+  it("accepts HH:MM:SS and rejects bad seconds", () => {
+    expect(validateBirthDetails({ ...valid, time: "06:30:45" }, today)).toEqual({});
+    expect(validateBirthDetails({ ...valid, time: "06:30:60" }, today).time).toBeDefined();
+  });
+  it("round-trips seconds in the URL", () => {
+    const d = { ...valid, time: "23:59:59" };
+    expect(fromSearchParams(toSearchParams(d))?.time).toBe("23:59:59");
+  });
+});

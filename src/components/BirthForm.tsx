@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import PlaceSearch from "./PlaceSearch";
 import {
   toSearchParams,
@@ -15,7 +15,10 @@ export default function BirthForm() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
+  const [hh, setHh] = useState("");
+  const [mm, setMm] = useState("");
+  const [ss, setSs] = useState("00");
+  const time = hh && mm && ss ? `${hh}:${mm}:${ss}` : "";
   const [timeUnknown, setTimeUnknown] = useState(false);
   const [place, setPlace] = useState<Place | null>(null);
   const [chartStyle, setChartStyle] = useState<ChartStyle>("south");
@@ -52,7 +55,7 @@ export default function BirthForm() {
         {errors.name && <p className="field-error">{errors.name}</p>}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5">
         <div>
           <label htmlFor="date" className="field-label">
             Date of birth
@@ -69,18 +72,42 @@ export default function BirthForm() {
           {errors.date && <p className="field-error">{errors.date}</p>}
         </div>
         <div>
-          <label htmlFor="time" className="field-label">
-            Time of birth
-          </label>
-          <input
-            id="time"
-            type="time"
-            className="field-input"
-            value={timeUnknown ? "" : time}
-            disabled={timeUnknown}
-            onChange={(e) => setTime(e.target.value)}
-            aria-invalid={!!errors.time}
-          />
+          <fieldset aria-invalid={!!errors.time}>
+            <legend className="field-label">Time of birth (24-hour)</legend>
+            <div className="flex items-center gap-1.5">
+              {(
+                [
+                  ["hh", "Hour", 24, hh, setHh],
+                  ["mm", "Minute", 60, mm, setMm],
+                  ["ss", "Second", 60, ss, setSs],
+                ] as const
+              ).map(([key, label, count, value, set], i) => (
+                <Fragment key={key}>
+                  {i > 0 && (
+                    <span aria-hidden="true" className="text-muted">
+                      :
+                    </span>
+                  )}
+                  <select
+                    id={i === 0 ? "time" : undefined}
+                    aria-label={label}
+                    className="field-input px-2 text-center tabular-nums"
+                    value={timeUnknown ? "" : value}
+                    disabled={timeUnknown}
+                    onChange={(e) => set(e.target.value)}
+                    aria-invalid={!!errors.time}
+                  >
+                    <option value="">{key.toUpperCase()}</option>
+                    {Array.from({ length: count }, (_, n) => String(n).padStart(2, "0")).map((v) => (
+                      <option key={v} value={v}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                </Fragment>
+              ))}
+            </div>
+          </fieldset>
           <label className="mt-2 flex items-center gap-2 text-sm text-muted">
             <input
               type="checkbox"
@@ -128,10 +155,10 @@ export default function BirthForm() {
       </fieldset>
 
       <button type="submit" className="btn-primary w-full" disabled={submitting}>
-        {submitting ? "Preparing your chart…" : "Get my free Kundali"}
+        {submitting ? "Preparing your chart…" : "Get my Kundali"}
       </button>
       <p className="text-center text-xs text-muted">
-        Free. No sign-up needed. We never sell your details.
+        Your details stay private. We never sell them.
       </p>
     </form>
   );
