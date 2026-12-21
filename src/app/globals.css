@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf8f3;
+  --foreground: #1f1a36;
+  --surface: #ffffff;
+  --muted: #625b7a;
+  --line: #e4dccd;
+  --accent: #c2410c;
+  --accent-ink: #ffffff;
+  --brand: #3b2a7a;
+  --danger: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #110d24;
+    --foreground: #f3eefe;
+    --surface: #1b1636;
+    --muted: #a9a2c4;
+    --line: #2f2852;
+    --accent: #f59e0b;
+    --accent-ink: #1b1636;
+    --brand: #c4b5fd;
+    --danger: #f87171;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-brand: var(--brand);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-7;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium;
+  }
+  /* 16px text stops iOS Safari from zooming into inputs */
+  .field-input {
+    @apply block w-full rounded-lg border border-line bg-background px-3 py-2.5 text-base outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:opacity-50;
+    min-height: 2.75rem;
+  }
+  .field-input[aria-invalid="true"] {
+    @apply border-danger;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm text-danger;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-base font-semibold transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60;
+    color: var(--accent-ink);
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-line px-5 py-2.5 text-base font-medium transition hover:border-accent;
+  }
+}
