@@ -24,6 +24,11 @@ const FEATURES: { title: string; body: string; href?: string }[] = [
     href: "/panchangam",
   },
   {
+    title: "Gruhapravesam Muhurtham",
+    body: "Auspicious house-warming dates and times for any month and city.",
+    href: "/muhurtham",
+  },
+  {
     title: "Detailed reports",
     body: "Downloadable PDF reports on career, marriage, finance and yearly predictions.",
   },
