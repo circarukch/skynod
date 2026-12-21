@@ -17,6 +17,7 @@ const FEATURES: { title: string; body: string; href?: string }[] = [
   {
     title: "Marriage matching",
     body: "Ashtakoota Guna Milan score out of 36, with Manglik check, for any two charts.",
+    href: "/matching",
   },
   {
     title: "Panchangam",

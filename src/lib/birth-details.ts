@@ -116,3 +116,13 @@ export function fromSearchParams(sp: ParamReader): BirthDetails | null {
   const errors = validateBirthDetails(details);
   return Object.keys(errors).length === 0 ? details : null;
 }
+
+/** Adds a person's details to `sp` with every key prefixed, e.g. "b_name". */
+export function toPrefixedParams(d: BirthDetails, prefix: string, sp = new URLSearchParams()): URLSearchParams {
+  for (const [k, v] of toSearchParams(d)) sp.set(prefix + k, v);
+  return sp;
+}
+
+export function fromPrefixedParams(sp: ParamReader, prefix: string): BirthDetails | null {
+  return fromSearchParams({ get: (k: string) => sp.get(prefix + k) });
+}

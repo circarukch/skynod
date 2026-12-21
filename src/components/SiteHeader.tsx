@@ -3,6 +3,7 @@ import Link from "next/link";
 const LINKS = [
   { href: "/panchangam", label: "Panchangam" },
   { href: "/muhurtham", label: "Muhurtham" },
+  { href: "/matching", label: "Matching" },
 ];
 
 export default function SiteHeader() {
