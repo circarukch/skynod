@@ -3,7 +3,7 @@ import { SIGN_SHORT } from "@/lib/astro/constants";
 import { itemsBySign } from "./chartData";
 
 // Fixed sign positions on a 4x4 grid: [row, col] for Aries..Pisces.
-const CELLS: [number, number][] = [
+export const CELLS: [number, number][] = [
   [0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [3, 3],
   [3, 2], [3, 1], [3, 0], [2, 0], [1, 0], [0, 0],
 ];

@@ -11,6 +11,7 @@ import { formatOffset } from "@/lib/astro/time";
 import SouthIndianChart from "@/components/kundali/SouthIndianChart";
 import NorthIndianChart from "@/components/kundali/NorthIndianChart";
 import DashaTimeline from "@/components/kundali/DashaTimeline";
+import DownloadReportButton from "@/components/report/DownloadReportButton";
 
 function formatDate(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -200,11 +201,12 @@ export default function ChartSummary() {
 
       <DashaTimeline dashas={kundali.dashas} now={now} />
 
-      <section className="card border-dashed text-center">
-        <p className="font-semibold">Want the full picture?</p>
-        <p className="mt-1 text-sm text-muted">
-          Detailed reports on career, marriage, finance and yearly predictions are coming soon.
+      <section className="card flex flex-col items-center gap-3 text-center">
+        <p className="font-semibold">Your Kundali as a PDF</p>
+        <p className="text-sm text-muted">
+          Both chart styles, planet positions, reading, Manglik check and the full dasha timeline, ready to save or print.
         </p>
+        <DownloadReportButton details={details} kundali={kundali} />
       </section>
 
       <p className="text-xs text-muted">
